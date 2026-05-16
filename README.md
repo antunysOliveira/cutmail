@@ -1,4 +1,4 @@
-# SliceKit
+# cutemail
 
 Ferramenta web para transformar uma arte de e-mail marketing (PNG/JPG) em HTML pronto para disparo — em poucos cliques.
 
@@ -22,7 +22,7 @@ Mesmo sendo simples, esse processo consome muito tempo operacional.
 Upload da arte → Editor de cortes → Upload automático → HTML gerado → Download
 ```
 
-O SliceKit automatiza todo esse fluxo. O resultado é um HTML compatível com Outlook, Gmail, Yahoo Mail e Apple Mail — pronto para usar em qualquer plataforma de disparo.
+O cutemail automatiza todo esse fluxo. O resultado é um HTML compatível com Outlook, Gmail, Yahoo Mail e Apple Mail — pronto para usar em qualquer plataforma de disparo.
 
 ## Funcionalidades
 
