@@ -25,6 +25,7 @@ export default function EditorPage() {
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const imgRef = useRef<HTMLImageElement | null>(null)
+  const drawRef = useRef<() => void>(() => {})
 
   const [hCuts, setHCuts] = useState<HCutDef[]>([])
   const [rowVCuts, setRowVCuts] = useState<RowVCuts>({})
@@ -39,7 +40,7 @@ export default function EditorPage() {
   useEffect(() => {
     if (!sourceImage) { navigate('/'); return }
     const img = new Image()
-    img.onload = () => { imgRef.current = img }
+    img.onload = () => { imgRef.current = img; drawRef.current() }
     img.src = sourceImage
   }, [sourceImage, navigate])
 
@@ -148,6 +149,7 @@ export default function EditorPage() {
     }
   }, [hCuts, rowVCuts, displayHeight, scale, sourceImageHeight])
 
+  useEffect(() => { drawRef.current = draw }, [draw])
   useEffect(() => { draw() }, [draw])
 
   const getRowAtImgY = (imgY: number, hB: number[]): number => {
