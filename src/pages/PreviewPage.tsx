@@ -9,6 +9,7 @@ export default function PreviewPage() {
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const [tab, setTab] = useState<'preview' | 'code'>('preview')
   const [copied, setCopied] = useState(false)
+  const [fileName, setFileName] = useState('email')
 
   useEffect(() => {
     if (!slices.length) { navigate('/'); return }
@@ -35,7 +36,7 @@ export default function PreviewPage() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = 'email.html'
+    a.download = `${fileName || 'email'}.html`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -69,12 +70,22 @@ export default function PreviewPage() {
           >
             {copied ? '✓ Copiado' : 'Copiar HTML'}
           </button>
-          <button
-            onClick={handleDownload}
-            className="text-xs px-3 py-1.5 bg-green-600 hover:bg-green-500 rounded-lg transition-colors"
-          >
-            Download .html
-          </button>
+          <div className="flex items-center rounded-lg overflow-hidden border border-green-700 focus-within:border-green-500">
+            <input
+              type="text"
+              value={fileName}
+              onChange={e => setFileName(e.target.value)}
+              placeholder="email"
+              className="text-xs px-2 py-1.5 bg-gray-900 text-white w-28 outline-none"
+            />
+            <span className="text-xs text-gray-400 pr-2 bg-gray-900">.html</span>
+            <button
+              onClick={handleDownload}
+              className="text-xs px-3 py-1.5 bg-green-600 hover:bg-green-500 transition-colors"
+            >
+              Download
+            </button>
+          </div>
           <button
             onClick={() => { reset(); navigate('/') }}
             className="text-xs px-3 py-1.5 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors"
