@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(Get-Content *)",
+      "Bash(npm config *)",
+      "Bash(Copy-Item C:\\\\Users\\\\antun\\\\AppData\\\\Local\\\\Temp\\\\email-slicer-tmp\\\\* *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)"
+    ]
+  }
+}
